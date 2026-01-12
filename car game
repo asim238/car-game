@@ -1,0 +1,26 @@
+import streamlit as st
+import random
+
+st.title("Simple Car Game")
+
+st.write("Your car is on the road. Try to avoid obstacles!")
+
+# Initialize score
+if 'score' not in st.session_state:
+    st.session_state.score = 0
+
+# Button to move car
+if st.button("Move Forward"):
+    # Random chance to hit an obstacle
+    if random.randint(1, 5) == 1:
+        st.write("Oh no! You hit an obstacle!")
+        st.write(f"Your final score: {st.session_state.score}")
+        st.session_state.score = 0
+    else:
+        st.session_state.score += 1
+        st.write(f* Safe! Your score: {st.session_state.score}")
+
+# Reset button
+if st.button("Reset Game"):
+    st.session_state.score = 0
+    st.write("Game reset! Start again.")
